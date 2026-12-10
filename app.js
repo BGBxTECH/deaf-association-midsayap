@@ -95,12 +95,7 @@
     });
   }
 
-  // Latest update video — lazy-load the embedded MP4 (6 part files) only when tapped
-  var playBtn = document.getElementById('update-play');
-  var video = document.getElementById('update-video');
-  var statusEl = document.getElementById('update-status');
-  var videoLoaded = false;
-  var videoLoading = false;
+  // Embedded videos — part files load only when a visitor taps Play
   function b64ToBlob(b64, mime) {
     var byteChars = atob(b64);
     var sliceSize = 65536;
@@ -113,23 +108,29 @@
     }
     return new Blob(parts, { type: mime });
   }
-  function loadVideoParts(next, done, fail) {
-    if (next > 6) { done(); return; }
+  function loadVideoParts(prefix, total, next, done, fail) {
+    if (next > total) { done(); return; }
     var s = document.createElement('script');
-    s.src = 'fsl-video-part' + next + '.js';
-    s.onload = function () { loadVideoParts(next + 1, done, fail); };
+    s.src = prefix + next + '.js';
+    s.onload = function () { loadVideoParts(prefix, total, next + 1, done, fail); };
     s.onerror = fail;
     document.body.appendChild(s);
   }
-  if (playBtn && video) {
+  function wireVideoPlayer(playBtnId, videoId, statusId, prefix, partsVar, total) {
+    var playBtn = document.getElementById(playBtnId);
+    var video = document.getElementById(videoId);
+    var statusEl = document.getElementById(statusId);
+    if (!playBtn || !video) return;
+    var videoLoaded = false;
+    var videoLoading = false;
     playBtn.addEventListener('click', function () {
       if (videoLoaded) { video.play(); return; }
       if (videoLoading) return;
       videoLoading = true;
       if (statusEl) statusEl.textContent = 'Loading video…';
-      loadVideoParts(1, function () {
+      loadVideoParts(prefix, total, 1, function () {
         try {
-          var blob = b64ToBlob(window.DAM_VIDEO_PARTS.join(''), 'video/mp4');
+          var blob = b64ToBlob(window[partsVar].join(''), 'video/mp4');
           video.src = URL.createObjectURL(blob);
           videoLoaded = true;
           playBtn.hidden = true;
@@ -146,6 +147,10 @@
       });
     });
   }
+  // Latest update video (FSL Midsayap, 6 part files)
+  wireVideoPlayer('update-play', 'update-video', 'update-status', 'fsl-video-part', 'DAM_VIDEO_PARTS', 6);
+  // Christmas Party invitation video (3 part files)
+  wireVideoPlayer('christmas-play', 'christmas-video', 'christmas-status', 'christmas-video-part', 'DAM_CHRISTMAS_VIDEO_PARTS', 3);
 
   // Photo galleries — fill photos from their data files + shared lightbox
   var GALLERIES = {};

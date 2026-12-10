@@ -121,6 +121,7 @@ p{margin:0 0 1rem}
 .play-icon{width:72px; height:72px; border-radius:50%; background:var(--gold); color:#231a00; display:grid; place-items:center; font-size:1.6rem; padding-left:6px; box-shadow:0 8px 24px rgba(0,0,0,.4); text-shadow:none}
 .video-play:hover .play-icon{background:#ffc61a}
 .video-play[hidden]{display:none}
+.video-frame-square{aspect-ratio:1/1}
 .video-status{color:var(--green); font-weight:700; min-height:1.4em; text-align:center; margin:12px 0 0}
 .video-caption{color:var(--muted); font-size:.92rem; text-align:center; margin:12px 0 0}
 .story-stack{display:grid; gap:16px}
@@ -131,6 +132,12 @@ p{margin:0 0 1rem}
 .story-card p{margin:0; color:#33473a}
 .legend-list{margin:.6rem 0 0; padding-left:20px; display:grid; gap:8px; color:#33473a}
 .update-credit{font-weight:800; color:var(--green-dark); font-size:1.05rem; margin:4px 0 0}
+
+/* Christmas Party details */
+.party-details{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:24px; box-shadow:0 4px 16px rgba(0,0,0,.05); display:grid; gap:14px}
+.party-row{display:flex; flex-wrap:wrap; gap:4px 12px; align-items:baseline}
+.party-label{flex:0 0 150px; font-weight:800; color:var(--green-dark)}
+.party-row span:last-child{color:#33473a}
 
 /* Deaf Awareness Week poster */
 .poster-card{background:#fff; border:1px solid var(--line); border-radius:24px; padding:20px; box-shadow:var(--shadow); margin:0; text-align:center}

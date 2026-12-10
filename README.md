@@ -6,9 +6,10 @@ Philippines.
 
 ## What is inside
 
-- `index.html` — About, Programs, Learn FSL, Latest Update (Dec 9, 2026: New FSL Midsayap video + story), International Day of Persons with Disabilities (Dec 3, 2026: photo gallery), Sinugba Festival 2026 (Nov 20, 2026: photo gallery), Civic Parade — Opening Salvo (Nov 11, 2026: photo gallery), Deaf Awareness Week (Nov 10–16: poster + message), Community, Get Involved, FAQ, Contact
+- `index.html` — About, Programs, Learn FSL, Anniversary & Christmas Party (Dec 26, 2026: invitation video + details), Latest Update (Dec 9, 2026: New FSL Midsayap video + story), International Day of Persons with Disabilities (Dec 3, 2026: photo gallery), Sinugba Festival 2026 (Nov 20, 2026: photo gallery), Civic Parade — Opening Salvo (Nov 11, 2026: photo gallery), Deaf Awareness Week (Nov 10–16: poster + message), Community, Get Involved, FAQ, Contact
 - `styles.css` — responsive design (desktop / tablet / mobile), green + gold branding from the official seal
-- `app.js` — mobile menu, interactive FSL fingerspelling tool + alphabet, copy-my-message tool, lazy-load for the update video, photo galleries + shared lightbox, Deaf Awareness Week poster
+- `app.js` — mobile menu, interactive FSL fingerspelling tool + alphabet, copy-my-message tool, lazy-load for the embedded videos (FSL + Christmas Party), photo galleries + shared lightbox, Deaf Awareness Week poster
+- `christmas-video-part1.js` … `christmas-video-part3.js` — the 58s Christmas Party invitation video (Edward + Romar, in FSL), compressed to 480×480 / 1.9 MB and embedded as base64 in 3 part files (~900 KB each), same reason as the FSL video: the GitHub connector cannot push binary files, and one large push fails with HTTP 413. Loads only when the visitor taps Play.
 - `civic-parade-photos.js` — the 6 Nov 11, 2026 Civic Parade photos (900px, ~140 KB each) embedded as data URIs, same reason as the logo: the GitHub connector cannot push binary files. The parade gallery shares the same lightbox as the other two galleries.
 - `daw-poster.js` — the Deaf Awareness Week poster (900px, ~35 KB) embedded as a data URI, same reason as the logo: the GitHub connector cannot push binary files.
 - `idpd-photos.js` — the 5 Dec 3, 2026 event photos (900px, ~120 KB each) embedded as data URIs, same reason as the logo: the GitHub connector cannot push binary files.
@@ -51,6 +52,17 @@ Philippines.
   still from the video, embedded as a data URI in `index.html`.
 - **December 10, 2026** — the top accessibility toolbar (A− / A+ / high
   contrast / reduce motion) was removed at the association’s request.
+- **December 26, 2026 — Anniversary & Christmas Party.** A new section
+  at the top of the updates with the 58s FSL invitation video from
+  Edward (sign name E-Eyesbro) and Romar, plus the full announcement:
+  Saturday, December 26, 2026, 8:00 AM – 5:30 PM, Blue Palm Mountains
+  Resort, Libungan. Registration: Non-Members ₱250, Members ₱300;
+  Exchange Gift ₱100–₱200 per person. The video is compressed to
+  480×480 / 1.9 MB and embedded as base64 in `christmas-video-part1..3.js`
+  (~900 KB each); it loads only when the visitor taps Play. Note: the
+  video itself says 8AM–5PM and its end card says 8:30AM–5:30PM, while
+  the written announcement says 8:00 AM – 5:30 PM — the site uses the
+  written announcement.
 
 ## Honest notes
 
