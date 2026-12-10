@@ -111,6 +111,27 @@ p{margin:0 0 1rem}
 .tip-card{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:26px}
 .tip-card ul{margin:0; padding-left:20px; display:grid; gap:8px}
 
+/* Latest update — Dec 9, 2026 */
+.update-grid{display:grid; grid-template-columns:360px 1fr; gap:36px; align-items:start}
+.video-card{position:sticky; top:96px}
+.video-frame{position:relative; border-radius:24px; overflow:hidden; box-shadow:var(--shadow); background:#000; aspect-ratio:9/16; max-width:360px; margin:0 auto}
+.video-frame video{width:100%; height:100%; object-fit:cover; display:block; background:#000}
+.video-play{position:absolute; inset:0; width:100%; height:100%; border:0; background:rgba(7,61,37,.28); color:#fff; cursor:pointer; display:flex; flex-direction:column; gap:12px; align-items:center; justify-content:center; font:inherit; font-weight:800; font-size:1.15rem; line-height:1.35; text-shadow:0 2px 8px rgba(0,0,0,.65)}
+.video-play small{font-weight:600; opacity:.92}
+.play-icon{width:72px; height:72px; border-radius:50%; background:var(--gold); color:#231a00; display:grid; place-items:center; font-size:1.6rem; padding-left:6px; box-shadow:0 8px 24px rgba(0,0,0,.4); text-shadow:none}
+.video-play:hover .play-icon{background:#ffc61a}
+.video-play[hidden]{display:none}
+.video-status{color:var(--green); font-weight:700; min-height:1.4em; text-align:center; margin:12px 0 0}
+.video-caption{color:var(--muted); font-size:.92rem; text-align:center; margin:12px 0 0}
+.story-stack{display:grid; gap:16px}
+.story-card{display:flex; gap:16px; background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:24px; box-shadow:0 4px 16px rgba(0,0,0,.05)}
+.story-num{flex:0 0 auto; width:44px; height:44px; border-radius:50%; background:var(--green); color:#fff; display:grid; place-items:center; font-family:var(--font-display); font-size:1.3rem; font-weight:700}
+.story-card h3{margin-bottom:.4rem}
+.story-sub{color:var(--gold-dark); font-size:.95rem}
+.story-card p{margin:0; color:#33473a}
+.legend-list{margin:.6rem 0 0; padding-left:20px; display:grid; gap:8px; color:#33473a}
+.update-credit{font-weight:800; color:var(--green-dark); font-size:1.05rem; margin:4px 0 0}
+
 /* Community */
 .check-list{list-style:none; padding:0; display:grid; gap:12px; margin:0 0 20px}
 .check-list li{padding-left:30px; position:relative}
@@ -160,6 +181,9 @@ p{margin:0 0 1rem}
 /* Responsive */
 @media (max-width:900px){
   .hero-grid,.split,.tips-grid{grid-template-columns:1fr; gap:28px}
+  .update-grid{grid-template-columns:1fr}
+  .video-card{position:static}
+  .video-frame{max-width:340px}
   .grid-3{grid-template-columns:1fr 1fr}
   .alphabet-grid{grid-template-columns:repeat(7,1fr)}
   .main-nav{position:absolute; top:100%; left:0; right:0; background:#fff; flex-direction:column; padding:12px 20px 18px; border-bottom:1px solid var(--line); box-shadow:var(--shadow); display:none}

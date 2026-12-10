@@ -89,6 +89,58 @@
     });
   }
 
+  // Latest update video — lazy-load the embedded MP4 (6 part files) only when tapped
+  var playBtn = document.getElementById('update-play');
+  var video = document.getElementById('update-video');
+  var statusEl = document.getElementById('update-status');
+  var videoLoaded = false;
+  var videoLoading = false;
+  function b64ToBlob(b64, mime) {
+    var byteChars = atob(b64);
+    var sliceSize = 65536;
+    var parts = [];
+    for (var off = 0; off < byteChars.length; off += sliceSize) {
+      var slice = byteChars.slice(off, off + sliceSize);
+      var nums = new Array(slice.length);
+      for (var i = 0; i < slice.length; i++) nums[i] = slice.charCodeAt(i);
+      parts.push(new Uint8Array(nums));
+    }
+    return new Blob(parts, { type: mime });
+  }
+  function loadVideoParts(next, done, fail) {
+    if (next > 6) { done(); return; }
+    var s = document.createElement('script');
+    s.src = 'fsl-video-part' + next + '.js';
+    s.onload = function () { loadVideoParts(next + 1, done, fail); };
+    s.onerror = fail;
+    document.body.appendChild(s);
+  }
+  if (playBtn && video) {
+    playBtn.addEventListener('click', function () {
+      if (videoLoaded) { video.play(); return; }
+      if (videoLoading) return;
+      videoLoading = true;
+      if (statusEl) statusEl.textContent = 'Loading video…';
+      loadVideoParts(1, function () {
+        try {
+          var blob = b64ToBlob(window.DAM_VIDEO_PARTS.join(''), 'video/mp4');
+          video.src = URL.createObjectURL(blob);
+          videoLoaded = true;
+          playBtn.hidden = true;
+          if (statusEl) statusEl.textContent = '';
+          var p = video.play();
+          if (p && p.catch) p.catch(function () {});
+        } catch (e) {
+          videoLoading = false;
+          if (statusEl) statusEl.textContent = 'Sorry, the video could not be loaded. Please try again.';
+        }
+      }, function () {
+        videoLoading = false;
+        if (statusEl) statusEl.textContent = 'Sorry, the video could not be loaded. Please check your connection and try again.';
+      });
+    });
+  }
+
   // Copy-my-message tool (no message is sent from this page)
   var copyBtn = document.getElementById('copy-msg');
   var status = document.getElementById('copy-status');

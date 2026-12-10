@@ -6,11 +6,22 @@ Philippines.
 
 ## What is inside
 
-- `index.html` — About, Programs, Learn FSL, Community, Get Involved, FAQ, Contact
+- `index.html` — About, Programs, Learn FSL, Latest Update (Dec 9, 2026: New FSL Midsayap video + story), Community, Get Involved, FAQ, Contact
 - `styles.css` — responsive design (desktop / tablet / mobile), green + gold branding from the official seal
-- `app.js` — mobile menu, accessibility tools (text size, high contrast, reduce motion), interactive FSL fingerspelling tool + alphabet, copy-my-message tool
-- `logo.js` — the official logo embedded as a data URI (480px, ~74 KB) so the site has no external image dependency and loads fast
+- `app.js` — mobile menu, interactive FSL fingerspelling tool + alphabet, copy-my-message tool, lazy-load for the update video
+- `logo.js` — the official logo embedded as a data URI (360px, ~65 KB) so the site has no external image dependency and loads fast
+- `fsl-video-part1.js` … `fsl-video-part6.js` — the Dec 9, 2026 FSL Midsayap video (480×854, 61 s) embedded as base64, split into 6 text files of ~900 KB each because the GitHub upload rejects one 5.3 MB file (HTTP 413). Loaded in order, only when a visitor taps Play, so the page stays fast. The GitHub connector cannot push binary files, so the video travels as text in these files.
 - `vercel.json` — clean URLs + security headers
+
+## Updates
+
+- **December 9, 2026 — New FSL: Midsayap, “Wearing a Hat on Head.”** A new
+  section with the 61-second FSL video and the three origins of the name
+  Midsayap: the shape of the land, the Maguindanaon grammar, and the legend
+  of the Kadsayap dance. Credit: Adviser Ruby Grace. The video poster is a
+  still from the video, embedded as a data URI in `index.html`.
+- **December 10, 2026** — the top accessibility toolbar (A− / A+ / high
+  contrast / reduce motion) was removed at the association’s request.
 
 ## Honest notes
 
