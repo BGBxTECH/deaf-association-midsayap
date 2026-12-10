@@ -141,6 +141,51 @@
     });
   }
 
+  // IDPD photo gallery — fill photos from idpd-photos.js + lightbox
+  var galleryImgs = document.querySelectorAll('img.idpd-photo');
+  if (typeof DAM_PHOTOS_IDPD !== 'undefined' && galleryImgs.length) {
+    galleryImgs.forEach(function (img) {
+      var idx = parseInt(img.getAttribute('data-idx'), 10);
+      if (DAM_PHOTOS_IDPD[idx]) img.src = DAM_PHOTOS_IDPD[idx];
+    });
+  }
+  var lightbox = document.getElementById('lightbox');
+  var lightboxImg = document.getElementById('lightbox-img');
+  var lightboxCount = document.getElementById('lightbox-count');
+  var currentPhoto = 0;
+  function showPhoto(idx) {
+    if (!lightbox || !lightboxImg || typeof DAM_PHOTOS_IDPD === 'undefined') return;
+    currentPhoto = (idx + DAM_PHOTOS_IDPD.length) % DAM_PHOTOS_IDPD.length;
+    lightboxImg.src = DAM_PHOTOS_IDPD[currentPhoto];
+    lightboxImg.alt = (galleryImgs[currentPhoto] && galleryImgs[currentPhoto].alt) || ('Photo ' + (currentPhoto + 1));
+    if (lightboxCount) lightboxCount.textContent = 'Photo ' + (currentPhoto + 1) + ' of ' + DAM_PHOTOS_IDPD.length;
+    lightbox.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.hidden = true;
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('.gallery-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      showPhoto(parseInt(btn.getAttribute('data-idx'), 10));
+    });
+  });
+  var lbClose = document.getElementById('lightbox-close');
+  if (lbClose) lbClose.addEventListener('click', closeLightbox);
+  var lbPrev = document.getElementById('lightbox-prev');
+  if (lbPrev) lbPrev.addEventListener('click', function (e) { e.stopPropagation(); showPhoto(currentPhoto - 1); });
+  var lbNext = document.getElementById('lightbox-next');
+  if (lbNext) lbNext.addEventListener('click', function (e) { e.stopPropagation(); showPhoto(currentPhoto + 1); });
+  if (lightbox) lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', function (e) {
+    if (!lightbox || lightbox.hidden) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') showPhoto(currentPhoto - 1);
+    if (e.key === 'ArrowRight') showPhoto(currentPhoto + 1);
+  });
+
   // Copy-my-message tool (no message is sent from this page)
   var copyBtn = document.getElementById('copy-msg');
   var status = document.getElementById('copy-status');
