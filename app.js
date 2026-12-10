@@ -136,7 +136,12 @@
           playBtn.hidden = true;
           if (statusEl) statusEl.textContent = '';
           var p = video.play();
-          if (p && p.catch) p.catch(function () {});
+          if (p && p.catch) p.catch(function () {
+            // The browser can refuse play() once the tap's gesture has
+            // expired during the async part-file load — show the Play
+            // button again so one more tap starts it straight away.
+            playBtn.hidden = false;
+          });
         } catch (e) {
           videoLoading = false;
           if (statusEl) statusEl.textContent = 'Sorry, the video could not be loaded. Please try again.';
