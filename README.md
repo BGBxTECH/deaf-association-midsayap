@@ -6,9 +6,10 @@ Philippines.
 
 ## What is inside
 
-- `index.html` — About, Programs, Learn FSL, Latest Update (Dec 9, 2026: New FSL Midsayap video + story), International Day of Persons with Disabilities (Dec 3, 2026: photo gallery), Sinugba Festival 2026 (Nov 20, 2026: photo gallery), Community, Get Involved, FAQ, Contact
+- `index.html` — About, Programs, Learn FSL, Latest Update (Dec 9, 2026: New FSL Midsayap video + story), International Day of Persons with Disabilities (Dec 3, 2026: photo gallery), Sinugba Festival 2026 (Nov 20, 2026: photo gallery), Deaf Awareness Week (Nov 10–16: poster + message), Community, Get Involved, FAQ, Contact
 - `styles.css` — responsive design (desktop / tablet / mobile), green + gold branding from the official seal
-- `app.js` — mobile menu, interactive FSL fingerspelling tool + alphabet, copy-my-message tool, lazy-load for the update video, photo galleries + shared lightbox
+- `app.js` — mobile menu, interactive FSL fingerspelling tool + alphabet, copy-my-message tool, lazy-load for the update video, photo galleries + shared lightbox, Deaf Awareness Week poster
+- `daw-poster.js` — the Deaf Awareness Week poster (900px, ~35 KB) embedded as a data URI, same reason as the logo: the GitHub connector cannot push binary files.
 - `idpd-photos.js` — the 5 Dec 3, 2026 event photos (900px, ~120 KB each) embedded as data URIs, same reason as the logo: the GitHub connector cannot push binary files.
 - `sinugba-photos.js` — the 6 Nov 20, 2026 Sinugba Festival photos (900px, ~130 KB each) embedded as data URIs, same reason. Both galleries share one lightbox (tap to view larger, arrows / Esc / backdrop to move or close).
 - `logo.js` — the official logo embedded as a data URI (360px, ~65 KB) so the site has no external image dependency and loads fast
@@ -17,6 +18,12 @@ Philippines.
 
 ## Updates
 
+- **November 10–16 — Deaf Awareness Week, “Beyond Silence.”** A new
+  section with the official poster (fingerspelling D-E-A-F) and the message
+  from the National Authority for Child Care (NACC): every child deserves
+  to be heard, understood, and included. The poster is embedded as a data
+  URI in `daw-poster.js` (900px, ~35 KB). No year is stated on the poster
+  or in the message, so none is shown in the section.
 - **November 20, 2026 — Sinugba Festival 2026, Pista sa Banwa.** A new
   section with 6 photos from the 90th Founding Anniversary celebration of
   the Municipality of Midsayap at the 2F Mega Market Activity Center.

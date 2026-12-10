@@ -9,6 +9,12 @@
     });
   }
 
+  // Deaf Awareness Week poster
+  if (typeof DAM_DAW_POSTER !== 'undefined' && DAM_DAW_POSTER) {
+    var dawImg = document.getElementById('daw-poster');
+    if (dawImg) dawImg.src = DAM_DAW_POSTER;
+  }
+
   // Mobile menu
   var menuBtn = document.getElementById('menu-btn');
   var nav = document.getElementById('main-nav');
