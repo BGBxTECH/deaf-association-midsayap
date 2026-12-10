@@ -1,0 +1,154 @@
+// Deaf Association of Midsayap — interactive features
+(function () {
+  'use strict';
+
+  // Logo: set every .logo-img from the single data URI in logo.js
+  if (typeof DAM_LOGO !== 'undefined' && DAM_LOGO) {
+    document.querySelectorAll('img.logo-img').forEach(function (img) {
+      img.src = DAM_LOGO;
+    });
+  }
+
+  // Mobile menu
+  var menuBtn = document.getElementById('menu-btn');
+  var nav = document.getElementById('main-nav');
+  if (menuBtn && nav) {
+    menuBtn.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+    nav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        nav.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  // Accessibility tools
+  var fontSize = 0; // 0 normal, 1 large, 2 extra-large
+  var inc = document.getElementById('font-increase');
+  var dec = document.getElementById('font-decrease');
+  if (inc) inc.addEventListener('click', function () {
+    if (fontSize < 2) fontSize++;
+    applyFont();
+  });
+  if (dec) dec.addEventListener('click', function () {
+    if (fontSize > 0) fontSize--;
+    applyFont();
+  });
+  function applyFont() {
+    document.body.classList.toggle('font-lg', fontSize === 1);
+    document.body.classList.toggle('font-xl', fontSize === 2);
+    try { localStorage.setItem('dam-font', String(fontSize)); } catch (e) {}
+  }
+  var contrastBtn = document.getElementById('contrast-toggle');
+  if (contrastBtn) contrastBtn.addEventListener('click', function () {
+    var on = document.body.classList.toggle('high-contrast');
+    contrastBtn.setAttribute('aria-pressed', String(on));
+    try { localStorage.setItem('dam-contrast', on ? '1' : '0'); } catch (e) {}
+  });
+  var motionBtn = document.getElementById('motion-toggle');
+  if (motionBtn) motionBtn.addEventListener('click', function () {
+    var on = document.body.classList.toggle('reduce-motion');
+    motionBtn.setAttribute('aria-pressed', String(on));
+    try { localStorage.setItem('dam-motion', on ? '1' : '0'); } catch (e) {}
+  });
+  try {
+    var savedFont = parseInt(localStorage.getItem('dam-font') || '0', 10);
+    if (savedFont >= 0 && savedFont <= 2) { fontSize = savedFont; applyFont(); }
+    if (localStorage.getItem('dam-contrast') === '1') {
+      document.body.classList.add('high-contrast');
+      if (contrastBtn) contrastBtn.setAttribute('aria-pressed', 'true');
+    }
+    if (localStorage.getItem('dam-motion') === '1' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.body.classList.add('reduce-motion');
+      if (motionBtn) motionBtn.setAttribute('aria-pressed', 'true');
+    }
+  } catch (e) {}
+
+  // Fingerspelling tool
+  var input = document.getElementById('spell-input');
+  var output = document.getElementById('spell-output');
+  var spellBtn = document.getElementById('spell-btn');
+  var clearBtn = document.getElementById('spell-clear');
+  function renderSpelling() {
+    if (!input || !output) return;
+    var text = (input.value || '').toUpperCase().replace(/[^A-Z ]/g, '');
+    if (!text.trim()) {
+      output.innerHTML = '<p class="spell-empty">Your fingerspelling will appear here — big, clear letters you can practice with.</p>';
+      return;
+    }
+    output.innerHTML = '';
+    text.split('').forEach(function (ch) {
+      if (ch === ' ') {
+        var sp = document.createElement('span');
+        sp.className = 'spell-space';
+        sp.setAttribute('aria-hidden', 'true');
+        output.appendChild(sp);
+      } else {
+        var el = document.createElement('span');
+        el.className = 'spell-letter';
+        el.textContent = ch;
+        el.setAttribute('role', 'img');
+        el.setAttribute('aria-label', 'Letter ' + ch);
+        output.appendChild(el);
+      }
+    });
+  }
+  if (spellBtn) spellBtn.addEventListener('click', renderSpelling);
+  if (input) input.addEventListener('input', renderSpelling);
+  if (input) input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); renderSpelling(); }
+  });
+  if (clearBtn) clearBtn.addEventListener('click', function () {
+    if (input) { input.value = ''; input.focus(); }
+    renderSpelling();
+  });
+
+  // Alphabet grid
+  var grid = document.getElementById('alphabet-grid');
+  var big = document.getElementById('letter-big');
+  var nameEl = document.getElementById('letter-name');
+  var descEl = document.getElementById('letter-desc');
+  var letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+  if (grid) {
+    letters.forEach(function (ch) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = ch;
+      b.setAttribute('role', 'listitem');
+      b.setAttribute('aria-label', 'Letter ' + ch);
+      b.addEventListener('click', function () {
+        grid.querySelectorAll('button').forEach(function (x) { x.classList.remove('active'); });
+        b.classList.add('active');
+        if (big) big.textContent = ch;
+        if (nameEl) nameEl.textContent = 'Letter ' + ch;
+        if (descEl) descEl.textContent = 'Practice the handshape for ' + ch + ' slowly, palm facing the person you are signing to. Clear and steady beats fast — and always fingerspell names the same way each time.';
+      });
+      grid.appendChild(b);
+    });
+  }
+
+  // Copy-my-message tool (no message is sent from this page)
+  var copyBtn = document.getElementById('copy-msg');
+  var status = document.getElementById('copy-status');
+  if (copyBtn) copyBtn.addEventListener('click', function () {
+    var name = (document.getElementById('msg-name') || {}).value || '';
+    var topic = (document.getElementById('msg-topic') || {}).value || '';
+    var text = (document.getElementById('msg-text') || {}).value || '';
+    var msg = 'Hello, Deaf Association of Midsayap! My name is ' + (name.trim() || '[your name]') +
+      '. I am writing about: ' + topic + '. ' + (text.trim() || '');
+    var done = function () {
+      if (status) status.textContent = 'Copied! Now paste it into Facebook Messenger to send it to us.';
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(msg).then(done, function () {
+        if (status) status.textContent = 'Copy did not work in this browser — please select and copy your message manually.';
+      });
+    } else if (status) {
+      status.textContent = 'Copy is not available in this browser — please select and copy your message manually.';
+    }
+  });
+})();
