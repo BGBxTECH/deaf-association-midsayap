@@ -6,9 +6,10 @@ Philippines.
 
 ## What is inside
 
-- `index.html` — About, Programs, Learn FSL, Latest Update (Dec 9, 2026: New FSL Midsayap video + story), International Day of Persons with Disabilities (Dec 3, 2026: photo gallery), Sinugba Festival 2026 (Nov 20, 2026: photo gallery), Deaf Awareness Week (Nov 10–16: poster + message), Community, Get Involved, FAQ, Contact
+- `index.html` — About, Programs, Learn FSL, Latest Update (Dec 9, 2026: New FSL Midsayap video + story), International Day of Persons with Disabilities (Dec 3, 2026: photo gallery), Sinugba Festival 2026 (Nov 20, 2026: photo gallery), Civic Parade — Opening Salvo (Nov 11, 2026: photo gallery), Deaf Awareness Week (Nov 10–16: poster + message), Community, Get Involved, FAQ, Contact
 - `styles.css` — responsive design (desktop / tablet / mobile), green + gold branding from the official seal
 - `app.js` — mobile menu, interactive FSL fingerspelling tool + alphabet, copy-my-message tool, lazy-load for the update video, photo galleries + shared lightbox, Deaf Awareness Week poster
+- `civic-parade-photos.js` — the 6 Nov 11, 2026 Civic Parade photos (900px, ~140 KB each) embedded as data URIs, same reason as the logo: the GitHub connector cannot push binary files. The parade gallery shares the same lightbox as the other two galleries.
 - `daw-poster.js` — the Deaf Awareness Week poster (900px, ~35 KB) embedded as a data URI, same reason as the logo: the GitHub connector cannot push binary files.
 - `idpd-photos.js` — the 5 Dec 3, 2026 event photos (900px, ~120 KB each) embedded as data URIs, same reason as the logo: the GitHub connector cannot push binary files.
 - `sinugba-photos.js` — the 6 Nov 20, 2026 Sinugba Festival photos (900px, ~130 KB each) embedded as data URIs, same reason. Both galleries share one lightbox (tap to view larger, arrows / Esc / backdrop to move or close).
@@ -18,6 +19,13 @@ Philippines.
 
 ## Updates
 
+- **November 11, 2026 — Civic Parade, Opening Salvo.** A new section
+  with 6 photos from the Civic Parade at the Midsayap Municipal Plaza
+  (6:00 PM), joining the officers and members of the Deaf and PWD
+  communities for the Sinugba Festival 2026 — 90th Founding Anniversary,
+  Trade Fair and Food Park. Photos are embedded as data URIs in
+  `civic-parade-photos.js` (900px, ~140 KB each) and open in the same
+  shared lightbox as the other galleries.
 - **November 10–16 — Deaf Awareness Week, “Beyond Silence.”** A new
   section with the official poster (fingerspelling D-E-A-F) and the message
   from the National Authority for Child Care (NACC): every child deserves

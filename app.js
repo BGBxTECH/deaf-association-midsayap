@@ -151,6 +151,7 @@
   var GALLERIES = {};
   if (typeof DAM_PHOTOS_IDPD !== 'undefined') GALLERIES.idpd = DAM_PHOTOS_IDPD;
   if (typeof DAM_PHOTOS_SINUGBA !== 'undefined') GALLERIES.sinugba = DAM_PHOTOS_SINUGBA;
+  if (typeof DAM_PHOTOS_CIVIC !== 'undefined') GALLERIES.civic = DAM_PHOTOS_CIVIC;
   var galleryImgs = document.querySelectorAll('img.gallery-photo');
   galleryImgs.forEach(function (img) {
     var photos = GALLERIES[img.getAttribute('data-gallery')];
