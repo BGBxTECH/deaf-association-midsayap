@@ -26,48 +26,6 @@
     });
   }
 
-  // Accessibility tools
-  var fontSize = 0; // 0 normal, 1 large, 2 extra-large
-  var inc = document.getElementById('font-increase');
-  var dec = document.getElementById('font-decrease');
-  if (inc) inc.addEventListener('click', function () {
-    if (fontSize < 2) fontSize++;
-    applyFont();
-  });
-  if (dec) dec.addEventListener('click', function () {
-    if (fontSize > 0) fontSize--;
-    applyFont();
-  });
-  function applyFont() {
-    document.body.classList.toggle('font-lg', fontSize === 1);
-    document.body.classList.toggle('font-xl', fontSize === 2);
-    try { localStorage.setItem('dam-font', String(fontSize)); } catch (e) {}
-  }
-  var contrastBtn = document.getElementById('contrast-toggle');
-  if (contrastBtn) contrastBtn.addEventListener('click', function () {
-    var on = document.body.classList.toggle('high-contrast');
-    contrastBtn.setAttribute('aria-pressed', String(on));
-    try { localStorage.setItem('dam-contrast', on ? '1' : '0'); } catch (e) {}
-  });
-  var motionBtn = document.getElementById('motion-toggle');
-  if (motionBtn) motionBtn.addEventListener('click', function () {
-    var on = document.body.classList.toggle('reduce-motion');
-    motionBtn.setAttribute('aria-pressed', String(on));
-    try { localStorage.setItem('dam-motion', on ? '1' : '0'); } catch (e) {}
-  });
-  try {
-    var savedFont = parseInt(localStorage.getItem('dam-font') || '0', 10);
-    if (savedFont >= 0 && savedFont <= 2) { fontSize = savedFont; applyFont(); }
-    if (localStorage.getItem('dam-contrast') === '1') {
-      document.body.classList.add('high-contrast');
-      if (contrastBtn) contrastBtn.setAttribute('aria-pressed', 'true');
-    }
-    if (localStorage.getItem('dam-motion') === '1' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.body.classList.add('reduce-motion');
-      if (motionBtn) motionBtn.setAttribute('aria-pressed', 'true');
-    }
-  } catch (e) {}
-
   // Fingerspelling tool
   var input = document.getElementById('spell-input');
   var output = document.getElementById('spell-output');

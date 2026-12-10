@@ -27,21 +27,6 @@ p{margin:0 0 1rem}
 .skip-link:focus{left:0; color:#fff}
 :focus-visible{outline:3px solid var(--gold); outline-offset:3px; border-radius:4px}
 
-/* Top bar + accessibility */
-.topbar{background:var(--green-dark); color:#dff0e4; font-size:.88rem}
-.topbar-inner{display:flex; justify-content:space-between; align-items:center; gap:14px; padding:8px 20px; flex-wrap:wrap}
-.topbar-text{margin:0}
-.a11y-tools{display:flex; gap:6px; flex-wrap:wrap}
-.a11y-tools button{background:rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.35); border-radius:999px; padding:5px 11px; font:600 .82rem var(--font-body); cursor:pointer}
-.a11y-tools button[aria-pressed="true"]{background:var(--gold); color:#231a00; border-color:var(--gold)}
-body.font-lg{font-size:112.5%}
-body.font-xl{font-size:125%}
-body.high-contrast{background:#fff; color:#000}
-body.high-contrast h1,body.high-contrast h2,body.high-contrast h3{color:#000}
-body.high-contrast a{color:#003d99}
-body.high-contrast .topbar,body.high-contrast .site-footer{background:#000}
-body.reduce-motion *{scroll-behavior:auto !important; animation:none !important; transition:none !important}
-
 /* Header */
 .site-header{position:sticky; top:0; z-index:50; background:rgba(255,255,255,.96); backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
 .header-inner{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:12px 20px}
@@ -190,7 +175,6 @@ body.reduce-motion *{scroll-behavior:auto !important; animation:none !important;
   .hero-badge{position:static; margin-top:14px; justify-content:center}
   .letter-viewer{flex-direction:column; text-align:center}
   .spell-letter{width:52px; height:52px; font-size:1.6rem}
-  .topbar-text{display:none}
   .brand-name{font-size:.95rem}
 }
 @media (prefers-reduced-motion:reduce){
