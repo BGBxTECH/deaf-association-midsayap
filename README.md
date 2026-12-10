@@ -6,16 +6,23 @@ Philippines.
 
 ## What is inside
 
-- `index.html` — About, Programs, Learn FSL, Latest Update (Dec 9, 2026: New FSL Midsayap video + story), International Day of Persons with Disabilities (Dec 3, 2026: photo gallery), Community, Get Involved, FAQ, Contact
+- `index.html` — About, Programs, Learn FSL, Latest Update (Dec 9, 2026: New FSL Midsayap video + story), International Day of Persons with Disabilities (Dec 3, 2026: photo gallery), Sinugba Festival 2026 (Nov 20, 2026: photo gallery), Community, Get Involved, FAQ, Contact
 - `styles.css` — responsive design (desktop / tablet / mobile), green + gold branding from the official seal
-- `app.js` — mobile menu, interactive FSL fingerspelling tool + alphabet, copy-my-message tool, lazy-load for the update video, photo gallery + lightbox
+- `app.js` — mobile menu, interactive FSL fingerspelling tool + alphabet, copy-my-message tool, lazy-load for the update video, photo galleries + shared lightbox
 - `idpd-photos.js` — the 5 Dec 3, 2026 event photos (900px, ~120 KB each) embedded as data URIs, same reason as the logo: the GitHub connector cannot push binary files.
+- `sinugba-photos.js` — the 6 Nov 20, 2026 Sinugba Festival photos (900px, ~130 KB each) embedded as data URIs, same reason. Both galleries share one lightbox (tap to view larger, arrows / Esc / backdrop to move or close).
 - `logo.js` — the official logo embedded as a data URI (360px, ~65 KB) so the site has no external image dependency and loads fast
 - `fsl-video-part1.js` … `fsl-video-part6.js` — the Dec 9, 2026 FSL Midsayap video (480×854, 61 s) embedded as base64, split into 6 text files of ~900 KB each because the GitHub upload rejects one 5.3 MB file (HTTP 413). Loaded in order, only when a visitor taps Play, so the page stays fast. The GitHub connector cannot push binary files, so the video travels as text in these files.
 - `vercel.json` — clean URLs + security headers
 
 ## Updates
 
+- **November 20, 2026 — Sinugba Festival 2026, Pista sa Banwa.** A new
+  section with 6 photos from the 90th Founding Anniversary celebration of
+  the Municipality of Midsayap at the 2F Mega Market Activity Center.
+  Theme: “Mula sa Pangarap, Tungo sa Mas Maunlad na Hinaharap.” Photos are
+  embedded as data URIs in `sinugba-photos.js` (900px, ~130 KB each) and
+  open in the same shared lightbox as the Dec 3 gallery.
 - **December 3, 2026 — International Day of Persons with Disabilities.**
   A new section with 5 photos from the celebration at the Mega Market
   Event Center, Midsayap, with the Municipality of Midsayap — Municipal

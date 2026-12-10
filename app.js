@@ -141,24 +141,30 @@
     });
   }
 
-  // IDPD photo gallery — fill photos from idpd-photos.js + lightbox
-  var galleryImgs = document.querySelectorAll('img.idpd-photo');
-  if (typeof DAM_PHOTOS_IDPD !== 'undefined' && galleryImgs.length) {
-    galleryImgs.forEach(function (img) {
-      var idx = parseInt(img.getAttribute('data-idx'), 10);
-      if (DAM_PHOTOS_IDPD[idx]) img.src = DAM_PHOTOS_IDPD[idx];
-    });
-  }
+  // Photo galleries — fill photos from their data files + shared lightbox
+  var GALLERIES = {};
+  if (typeof DAM_PHOTOS_IDPD !== 'undefined') GALLERIES.idpd = DAM_PHOTOS_IDPD;
+  if (typeof DAM_PHOTOS_SINUGBA !== 'undefined') GALLERIES.sinugba = DAM_PHOTOS_SINUGBA;
+  var galleryImgs = document.querySelectorAll('img.gallery-photo');
+  galleryImgs.forEach(function (img) {
+    var photos = GALLERIES[img.getAttribute('data-gallery')];
+    var idx = parseInt(img.getAttribute('data-idx'), 10);
+    if (photos && photos[idx]) img.src = photos[idx];
+  });
   var lightbox = document.getElementById('lightbox');
   var lightboxImg = document.getElementById('lightbox-img');
   var lightboxCount = document.getElementById('lightbox-count');
+  var currentGallery = null;
   var currentPhoto = 0;
-  function showPhoto(idx) {
-    if (!lightbox || !lightboxImg || typeof DAM_PHOTOS_IDPD === 'undefined') return;
-    currentPhoto = (idx + DAM_PHOTOS_IDPD.length) % DAM_PHOTOS_IDPD.length;
-    lightboxImg.src = DAM_PHOTOS_IDPD[currentPhoto];
-    lightboxImg.alt = (galleryImgs[currentPhoto] && galleryImgs[currentPhoto].alt) || ('Photo ' + (currentPhoto + 1));
-    if (lightboxCount) lightboxCount.textContent = 'Photo ' + (currentPhoto + 1) + ' of ' + DAM_PHOTOS_IDPD.length;
+  function showPhoto(galleryKey, idx) {
+    var photos = GALLERIES[galleryKey];
+    if (!lightbox || !lightboxImg || !photos) return;
+    currentGallery = galleryKey;
+    currentPhoto = (idx + photos.length) % photos.length;
+    lightboxImg.src = photos[currentPhoto];
+    var gridImg = document.querySelector('img.gallery-photo[data-gallery="' + galleryKey + '"][data-idx="' + currentPhoto + '"]');
+    lightboxImg.alt = (gridImg && gridImg.alt) || ('Photo ' + (currentPhoto + 1));
+    if (lightboxCount) lightboxCount.textContent = 'Photo ' + (currentPhoto + 1) + ' of ' + photos.length;
     lightbox.hidden = false;
     document.body.style.overflow = 'hidden';
   }
@@ -169,21 +175,21 @@
   }
   document.querySelectorAll('.gallery-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      showPhoto(parseInt(btn.getAttribute('data-idx'), 10));
+      showPhoto(btn.getAttribute('data-gallery'), parseInt(btn.getAttribute('data-idx'), 10));
     });
   });
   var lbClose = document.getElementById('lightbox-close');
   if (lbClose) lbClose.addEventListener('click', closeLightbox);
   var lbPrev = document.getElementById('lightbox-prev');
-  if (lbPrev) lbPrev.addEventListener('click', function (e) { e.stopPropagation(); showPhoto(currentPhoto - 1); });
+  if (lbPrev) lbPrev.addEventListener('click', function (e) { e.stopPropagation(); showPhoto(currentGallery, currentPhoto - 1); });
   var lbNext = document.getElementById('lightbox-next');
-  if (lbNext) lbNext.addEventListener('click', function (e) { e.stopPropagation(); showPhoto(currentPhoto + 1); });
+  if (lbNext) lbNext.addEventListener('click', function (e) { e.stopPropagation(); showPhoto(currentGallery, currentPhoto + 1); });
   if (lightbox) lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
   document.addEventListener('keydown', function (e) {
     if (!lightbox || lightbox.hidden) return;
     if (e.key === 'Escape') closeLightbox();
-    if (e.key === 'ArrowLeft') showPhoto(currentPhoto - 1);
-    if (e.key === 'ArrowRight') showPhoto(currentPhoto + 1);
+    if (e.key === 'ArrowLeft') showPhoto(currentGallery, currentPhoto - 1);
+    if (e.key === 'ArrowRight') showPhoto(currentGallery, currentPhoto + 1);
   });
 
   // Copy-my-message tool (no message is sent from this page)
