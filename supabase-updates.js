@@ -4,8 +4,11 @@
 // (they carry embedded videos and photo galleries that live only in the
 // page). This script adds ONLY the updates officers publish afterwards in
 // the officer admin: it fetches the published rows from Supabase and
-// renders each one that is not already on the page, newest first, into
-// the #live-updates container.
+// inserts each one that is not already on the page among the dated update
+// sections, in date order, newest first — so an officer post dated
+// November 21 sits between the December 3 and November 20 updates, exactly
+// like the hard-coded date update posts. Each hard-coded section carries a
+// data-update-date sort key for this.
 //
 // Safety notes:
 // - Read-only: only the public `anon` (publishable) key is used, and RLS
@@ -53,8 +56,12 @@
       .replace(/'/g, '&#39;');
   }
 
+  function dateKey(u) {
+    return u.event_date || (u.created_at || '').slice(0, 10) || '';
+  }
+
   function formatDate(u) {
-    var raw = u.event_date || (u.created_at || '').slice(0, 10);
+    var raw = dateKey(u);
     if (!raw) return '';
     var parts = raw.split('-');
     if (parts.length !== 3) return raw;
@@ -80,7 +87,8 @@
     if (u.venue) eyebrow += (eyebrow ? ' · ' : '') + u.venue;
     var typeLabel = u.type === 'event' ? 'Event'
       : u.type === 'announcement' ? 'Announcement' : 'News';
-    var html = '<section class="section live-update" aria-label="' + esc(u.title) + '">';
+    var html = '<section class="section live-update" data-update-date="' + esc(dateKey(u)) +
+      '" aria-label="' + esc(u.title) + '">';
     html += '<div class="wrap">';
     if (eyebrow) html += '<p class="eyebrow center">' + esc(eyebrow) + '</p>';
     html += '<h2 class="center">' + esc(u.title) + '</h2>';
@@ -127,11 +135,35 @@
             for (var j = 0; j < photos.length; j++) {
               (byUpdate[photos[j].update_id] = byUpdate[photos[j].update_id] || []).push(photos[j]);
             }
-            var html = '';
+            // Insert each post among the dated update sections, in date
+            // order, newest first — like the hard-coded date update posts.
+            // Posts arrive newest-first; each one goes right before the
+            // first dated section older than it (or after the last dated
+            // section when it is the oldest). Live sections inserted so
+            // far are all newer than the current post, so they never
+            // become the anchor and same-gap order stays correct.
             for (var k = 0; k < fresh.length; k++) {
-              html += updateCardHtml(fresh[k], byUpdate[fresh[k].id] || []);
+              var u = fresh[k];
+              var holder = document.createElement('div');
+              holder.innerHTML = updateCardHtml(u, byUpdate[u.id] || []);
+              var node = holder.firstChild;
+              var dated = document.querySelectorAll('section[data-update-date]');
+              var anchor = null;
+              for (var s = 0; s < dated.length; s++) {
+                if (dated[s].getAttribute('data-update-date') < dateKey(u)) {
+                  anchor = dated[s];
+                  break;
+                }
+              }
+              if (anchor) {
+                anchor.parentNode.insertBefore(node, anchor);
+              } else if (dated.length) {
+                var last = dated[dated.length - 1];
+                last.parentNode.insertBefore(node, last.nextSibling);
+              } else {
+                container.appendChild(node);
+              }
             }
-            container.innerHTML = html;
           });
       })
       .catch(function () { /* stay silent: hard-coded updates remain */ });
@@ -140,7 +172,7 @@
   // Test hook (harmless in the browser): lets a check run the pure
   // helpers without a DOM or network.
   window.DAM_LIVE_UPDATES = {
-    isKnown: isKnown, esc: esc, formatDate: formatDate,
+    isKnown: isKnown, esc: esc, dateKey: dateKey, formatDate: formatDate,
     bodyHtml: bodyHtml, updateCardHtml: updateCardHtml
   };
 

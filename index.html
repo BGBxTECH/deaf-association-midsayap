@@ -210,12 +210,14 @@
     </div>
   </section>
 
-  <!-- LIVE UPDATES — officer posts from Supabase appear here (see supabase-updates.js).
-       The 6 original updates below stay hard-coded with their videos/photos. -->
+  <!-- LIVE UPDATES — officer posts from Supabase are inserted among the
+       dated update sections below, in date order, newest first (see
+       supabase-updates.js). The 6 original updates stay hard-coded with
+       their videos/photos; data-update-date is each section's sort key. -->
   <div id="live-updates" aria-live="polite"></div>
 
   <!-- CHRISTMAS PARTY — DEC 26, 2026 -->
-  <section class="section section-tint" id="christmas-party-2026" aria-labelledby="christmas-title">
+  <section class="section section-tint" id="christmas-party-2026" data-update-date="2026-12-26" aria-labelledby="christmas-title">
     <div class="wrap">
       <p class="eyebrow center">December 26, 2026 &middot; Blue Palm Mountains Resort, Libungan</p>
       <h2 id="christmas-title" class="center">Anniversary &amp; Christmas Party 🎄</h2>
@@ -251,7 +253,7 @@
   </section>
 
   <!-- LATEST UPDATE — DEC 9, 2026 -->
-  <section class="section section-tint" id="latest-update" aria-labelledby="update-title">
+  <section class="section section-tint" id="latest-update" data-update-date="2026-12-09" aria-labelledby="update-title">
     <div class="wrap">
       <p class="eyebrow center">Latest update &middot; December 9, 2026</p>
       <h2 id="update-title" class="center">New FSL: Midsayap — Wearing a Hat on Head</h2>
@@ -304,7 +306,7 @@
   </section>
 
   <!-- INTERNATIONAL DAY OF PERSONS WITH DISABILITIES — DEC 3, 2026 -->
-  <section class="section" id="idpd-2026" aria-labelledby="idpd-title">
+  <section class="section" id="idpd-2026" data-update-date="2026-12-03" aria-labelledby="idpd-title">
     <div class="wrap">
       <p class="eyebrow center">December 3, 2026 &middot; Mega Market Event Center, Midsayap</p>
       <h2 id="idpd-title" class="center">Celebrating the International Day of Persons with Disabilities</h2>
@@ -351,7 +353,7 @@
   </div>
 
   <!-- SINUGBA FESTIVAL 2026 — NOV 20, 2026 -->
-  <section class="section" id="sinugba-2026" aria-labelledby="sinugba-title">
+  <section class="section" id="sinugba-2026" data-update-date="2026-11-20" aria-labelledby="sinugba-title">
     <div class="wrap">
       <p class="eyebrow center">November 20, 2026 &middot; 2F Mega Market Activity Center, Midsayap</p>
       <h2 id="sinugba-title" class="center">Sinugba Festival 2026 — Pista sa Banwa</h2>
@@ -394,7 +396,7 @@
   </section>
 
   <!-- CIVIC PARADE — OPENING SALVO, NOV 11, 2026 -->
-  <section class="section" id="civic-parade-2026" aria-labelledby="civic-title">
+  <section class="section" id="civic-parade-2026" data-update-date="2026-11-11" aria-labelledby="civic-title">
     <div class="wrap">
       <p class="eyebrow center">November 11, 2026 &middot; 6:00 PM &middot; Midsayap Municipal Plaza</p>
       <h2 id="civic-title" class="center">Civic Parade — Opening Salvo</h2>
@@ -438,7 +440,7 @@
   </section>
 
   <!-- DEAF AWARENESS WEEK — NOV 10-16 -->
-  <section class="section section-tint" id="deaf-awareness-week" aria-labelledby="daw-title">
+  <section class="section section-tint" id="deaf-awareness-week" data-update-date="2026-11-16" aria-labelledby="daw-title">
     <div class="wrap split">
       <figure class="poster-card">
         <img class="daw-poster" id="daw-poster" src="" alt="Deaf Awareness Week poster, November 10–16: four handshapes fingerspelling D-E-A-F above the words 'DEAF Awareness Week' and the theme 'Beyond Silence'" width="900" height="745">
