@@ -130,7 +130,11 @@
           if (big) { big.hidden = false; big.textContent = ch; }
         }
         if (nameEl) nameEl.textContent = 'Letter ' + ch;
-        if (descEl) descEl.textContent = 'Practice the handshape for ' + ch + ' slowly, palm facing the person you are signing to. Clear and steady beats fast — and always fingerspell names the same way each time.';
+        if (descEl) {
+          if (ch === 'J') descEl.textContent = 'J moves: form the I handshape (little finger up), then draw a small hook in the air, like writing the letter J.';
+          else if (ch === 'Z') descEl.textContent = 'Z moves: point your index finger and draw the letter Z in the air — across, diagonal, across.';
+          else descEl.textContent = 'Practice the handshape for ' + ch + ' slowly, palm facing the person you are signing to. Clear and steady beats fast — and always fingerspell names the same way each time.';
+        }
       });
       grid.appendChild(b);
     });

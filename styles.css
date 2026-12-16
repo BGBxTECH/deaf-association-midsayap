@@ -117,6 +117,7 @@ p{margin:0 0 1rem}
 .alphabet-grid button.has-photo.active{outline:3px solid var(--gold); outline-offset:-3px}
 .letter-photo{width:180px; height:180px; object-fit:cover; border-radius:16px; border:2px solid var(--gold); background:#fff}
 .letter-photo[hidden],.letter-big[hidden]{display:none}
+.handshape-credit{font-size:.82rem; margin-top:12px}
 section[id]{scroll-margin-top:88px}
 .tips-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:36px}
 .tip-card{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:26px}
