@@ -111,11 +111,11 @@ p{margin:0 0 1rem}
 .spell-letter.has-photo{width:88px; height:auto; background:#fff; padding:6px; display:flex; flex-direction:column; align-items:center; gap:4px}
 .spell-letter.has-photo img{width:100%; aspect-ratio:1; object-fit:cover; border-radius:10px; display:block}
 .spell-letter-label{font-size:1.15rem; line-height:1.1}
-.alphabet-grid button.has-photo{position:relative; padding:4px; overflow:hidden}
-.alphabet-grid button.has-photo img{width:100%; height:100%; object-fit:cover; border-radius:8px; display:block}
-.alpha-badge{position:absolute; left:7px; bottom:7px; background:var(--gold); color:#231a00; border-radius:8px; padding:1px 8px; font-size:.95rem; line-height:1.35}
-.alphabet-grid button.has-photo.active{outline:3px solid var(--gold); outline-offset:-3px}
-.letter-photo{width:180px; height:180px; object-fit:cover; border-radius:16px; border:2px solid var(--gold); background:#fff}
+.alphabet-grid button.has-photo{display:flex; flex-direction:column; align-items:center; gap:2px; padding:5px 3px 4px; aspect-ratio:auto; overflow:hidden}
+.alphabet-grid button.has-photo img{width:100%; aspect-ratio:1; height:auto; object-fit:cover; border-radius:8px; display:block; background:#fff}
+.alpha-badge{background:none; color:var(--green-dark); font-size:.85rem; line-height:1.2; padding:0}
+.alphabet-grid button.has-photo.active .alpha-badge{color:#fff}
+.letter-photo{width:150px; height:150px; object-fit:cover; border-radius:16px; border:2px solid var(--gold); background:#fff}
 .letter-photo[hidden],.letter-big[hidden]{display:none}
 .handshape-credit{font-size:.82rem; margin-top:12px}
 section[id]{scroll-margin-top:88px}
@@ -241,7 +241,7 @@ section[id]{scroll-margin-top:88px}
   .hero{padding-top:36px}
   .hero-badge{position:static; margin-top:14px; justify-content:center}
   .letter-viewer{flex-direction:column; text-align:center}
-  .letter-photo{width:160px; height:160px}
+  .letter-photo{width:140px; height:140px}
   .spell-letter{width:52px; height:52px; font-size:1.6rem}
   .spell-letter.has-photo{width:70px; height:auto}
   .brand-name{font-size:.92rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}

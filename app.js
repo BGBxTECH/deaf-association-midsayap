@@ -138,6 +138,16 @@
       });
       grid.appendChild(b);
     });
+    // Show letter A's handshape in the viewer on first load, if available
+    var firstPhoto = handshapeFor('A');
+    if (photoEl && firstPhoto) {
+      photoEl.src = firstPhoto;
+      photoEl.alt = 'FSL handshape for the letter A';
+      photoEl.hidden = false;
+      if (big) big.hidden = true;
+      var firstBtn = grid.querySelector('button');
+      if (firstBtn) firstBtn.classList.add('active');
+    }
   }
 
   // Embedded videos — part files load only when a visitor taps Play
