@@ -33,6 +33,10 @@
   }
 
   // Fingerspelling tool
+  var handshapes = window.FSL_HANDSHAPES || {};
+  function handshapeFor(ch) {
+    return handshapes[ch] || null;
+  }
   var input = document.getElementById('spell-input');
   var output = document.getElementById('spell-output');
   var spellBtn = document.getElementById('spell-btn');
@@ -54,9 +58,23 @@
       } else {
         var el = document.createElement('span');
         el.className = 'spell-letter';
-        el.textContent = ch;
         el.setAttribute('role', 'img');
-        el.setAttribute('aria-label', 'Letter ' + ch);
+        var photo = handshapeFor(ch);
+        if (photo) {
+          el.classList.add('has-photo');
+          var img = document.createElement('img');
+          img.src = photo;
+          img.alt = '';
+          var label = document.createElement('span');
+          label.className = 'spell-letter-label';
+          label.textContent = ch;
+          el.appendChild(img);
+          el.appendChild(label);
+          el.setAttribute('aria-label', 'Letter ' + ch + ' handshape');
+        } else {
+          el.textContent = ch;
+          el.setAttribute('aria-label', 'Letter ' + ch);
+        }
         output.appendChild(el);
       }
     });
@@ -74,6 +92,7 @@
   // Alphabet grid
   var grid = document.getElementById('alphabet-grid');
   var big = document.getElementById('letter-big');
+  var photoEl = document.getElementById('letter-photo');
   var nameEl = document.getElementById('letter-name');
   var descEl = document.getElementById('letter-desc');
   var letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
@@ -81,13 +100,35 @@
     letters.forEach(function (ch) {
       var b = document.createElement('button');
       b.type = 'button';
-      b.textContent = ch;
+      var photo = handshapeFor(ch);
+      if (photo) {
+        b.classList.add('has-photo');
+        var img = document.createElement('img');
+        img.src = photo;
+        img.alt = '';
+        img.loading = 'lazy';
+        var badge = document.createElement('span');
+        badge.className = 'alpha-badge';
+        badge.textContent = ch;
+        b.appendChild(img);
+        b.appendChild(badge);
+      } else {
+        b.textContent = ch;
+      }
       b.setAttribute('role', 'listitem');
       b.setAttribute('aria-label', 'Letter ' + ch);
       b.addEventListener('click', function () {
         grid.querySelectorAll('button').forEach(function (x) { x.classList.remove('active'); });
         b.classList.add('active');
-        if (big) big.textContent = ch;
+        if (photoEl && photo) {
+          photoEl.src = photo;
+          photoEl.alt = 'FSL handshape for the letter ' + ch;
+          photoEl.hidden = false;
+          if (big) big.hidden = true;
+        } else {
+          if (photoEl) photoEl.hidden = true;
+          if (big) { big.hidden = false; big.textContent = ch; }
+        }
         if (nameEl) nameEl.textContent = 'Letter ' + ch;
         if (descEl) descEl.textContent = 'Practice the handshape for ' + ch + ' slowly, palm facing the person you are signing to. Clear and steady beats fast — and always fingerspell names the same way each time.';
       });
