@@ -264,6 +264,13 @@
     if (e.key === 'ArrowRight') showPhoto(currentGallery, currentPhoto + 1);
   });
 
+  // Officer-post photos (supabase-updates.js) open in the same lightbox.
+  window.DAM_openLightbox = function (photos, idx) {
+    if (!photos || !photos.length) return;
+    GALLERIES.__live = photos;
+    showPhoto('__live', idx || 0);
+  };
+
   // Copy-my-message tool (no message is sent from this page)
   var copyBtn = document.getElementById('copy-msg');
   var status = document.getElementById('copy-status');

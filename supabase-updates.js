@@ -98,6 +98,7 @@
     }
     html += '<div class="live-body">' + bodyHtml(u.body) + '</div>';
     if (photos && photos.length) {
+      html += '<p class="center live-photo-hint">Tap any photo to view it larger.</p>';
       html += '<div class="live-photos">';
       for (var i = 0; i < photos.length; i++) {
         html += '<img src="' + esc(photos[i].public_url) + '" alt="' +
@@ -163,6 +164,22 @@
               } else {
                 container.appendChild(node);
               }
+              // Tap any photo to view it larger (shared lightbox).
+              (function (nodeEl, update, updatePhotos) {
+                var urls = [];
+                for (var p = 0; p < updatePhotos.length; p++) urls.push(updatePhotos[p].public_url);
+                if (update.cover_photo_url && urls.indexOf(update.cover_photo_url) === -1) {
+                  urls.unshift(update.cover_photo_url);
+                }
+                var imgs = nodeEl.querySelectorAll('.live-photos img, .live-cover');
+                imgs.forEach(function (img) {
+                  img.style.cursor = 'zoom-in';
+                  img.addEventListener('click', function () {
+                    var idx = urls.indexOf(img.getAttribute('src'));
+                    if (window.DAM_openLightbox) window.DAM_openLightbox(urls, idx < 0 ? 0 : idx);
+                  });
+                });
+              })(node, u, byUpdate[u.id] || []);
             }
           });
       })
