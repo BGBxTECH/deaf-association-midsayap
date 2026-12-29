@@ -23,5 +23,27 @@
         }
       ]
     }
-  ]
+  ],
+  "rewrites": {
+    "beforeFiles": [
+      {
+        "source": "/",
+        "destination": "/maintenance.html"
+      },
+      {
+        "source": "/index",
+        "destination": "/maintenance.html"
+      },
+      {
+        "source": "/index.html",
+        "destination": "/maintenance.html"
+      }
+    ],
+    "afterFiles": [
+      {
+        "source": "/:path*",
+        "destination": "/maintenance.html"
+      }
+    ]
+  }
 }
