@@ -23,28 +23,5 @@
         }
       ]
     }
-  ],
-  "redirects": [
-    {
-      "source": "/",
-      "destination": "/maintenance",
-      "permanent": false
-    },
-    {
-      "source": "/index",
-      "destination": "/maintenance",
-      "permanent": false
-    },
-    {
-      "source": "/index.html",
-      "destination": "/maintenance",
-      "permanent": false
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/:path*",
-      "destination": "/maintenance.html"
-    }
   ]
 }
