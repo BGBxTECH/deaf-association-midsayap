@@ -30,9 +30,9 @@
     box-shadow: 0 24px 60px rgba(0,0,0,.35);
   }
   .seal {
-    width: 128px; height: 128px;
+    width: 220px; height: 220px;
     object-fit: contain;
-    border-radius: 50%;
+    border-radius: 24px;
     border: 3px solid #d4af37;
     background: #fff;
     margin-bottom: 18px;
@@ -56,7 +56,8 @@
 </head>
 <body>
   <main class="card">
-    <img class="seal" id="seal" alt="Seal of the Deaf Association of Midsayap">
+    <video class="seal" id="seal" autoplay muted loop playsinline
+      aria-label="Animated seal of the Deaf Association of Midsayap"></video>
     <p class="eyebrow">Deaf Association of Midsayap</p>
     <h1>Site Maintenance</h1>
     <p>Our website is paused for a short maintenance fix.<br>
@@ -65,8 +66,13 @@
     <p class="foot">© 2026 | Developed by Brent Bingil | BGB×TECH 🇵🇭</p>
   </main>
   <script src="/logo.js"></script>
+  <script src="/logo-anim.js"></script>
   <script>
-    if (window.DAM_LOGO) document.getElementById('seal').src = window.DAM_LOGO;
+    var seal = document.getElementById('seal');
+    if (window.DAM_LOGO_ANIM) {
+      seal.src = window.DAM_LOGO_ANIM;
+      seal.play().catch(function () {});
+    }
   </script>
 </body>
 </html>
